@@ -1,6 +1,6 @@
 # k-mail-mbox
 
-K0530 · 邮箱归档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0530 · 邮箱归档 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 4155 mbox 归档扫描：识别 "From " 信封行分隔多封邮件、统计 ">From " 转义行并执行最大邮件数保护。
 
@@ -11,7 +11,7 @@ RFC 4155 mbox 归档扫描：识别 "From " 信封行分隔多封邮件、统计
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_mbox;`：
 
 ```sh
-k add kense-labs/k-mail-mbox --version "^0.1.0"
+k add kense-labs/k-mail-mbox --version "^0.1.1"
 k lock
 k audit
 ```
