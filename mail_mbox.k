@@ -1,6 +1,6 @@
 namespace mail_mbox;
 import std;
-import .internal.core;
+import .internal.mail_mbox_core;
 
 struct MboxSummary {
     ok:                 bool = false,
@@ -32,7 +32,7 @@ fn scan_mailbox(raw: const u8[:], max_msgs: i64) -> MboxSummary {
             var end = i;
             if end > start && raw[end - 1] == 13 { end -= 1; }
             let line = raw[start..end];
-            if core::is_from_line(line) {
+            if mail_mbox_core::is_from_line(line) {
                 if msg_count >= max_msgs {
                     return MboxSummary { ok: false, rc: 3, messages: msg_count, escaped_from_lines: esc_cnt };
                 }
@@ -41,7 +41,7 @@ fn scan_mailbox(raw: const u8[:], max_msgs: i64) -> MboxSummary {
                 if msg_count == 0 && line.len > 0 {
                     return MboxSummary { ok: false, rc: 2, .. };
                 }
-                if core::is_escaped_from(line) { esc_cnt += 1; }
+                if mail_mbox_core::is_escaped_from(line) { esc_cnt += 1; }
             }
             start = i + 1;
         }

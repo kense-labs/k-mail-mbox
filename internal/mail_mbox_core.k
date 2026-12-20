@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_mbox_core;
 import std;
 
 fn is_from_line(line: const u8[:]) -> bool {
