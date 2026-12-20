@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 4155 mbox 归档扫描：识别 \"From \" 信封行分隔多封邮件、统计 \">From \" 转义行并执行最大邮件数保护。",
+  "domain": "空归档、单/多封 mbox 邮件、非法起始行、\">From \" 引用计数与条数上限组合。",
+  "mutant": [
+    "msg_count >= max_msgs",
+    "msg_count > max_msgs"
+  ]
+}
