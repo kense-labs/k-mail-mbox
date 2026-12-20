@@ -18,5 +18,12 @@ fn main() {
     // 03: empty archive
     let r0 = mail_mbox::scan_mailbox("", 1);
     assert(r0.ok && r0.messages == 0);
+    // diagnostic coverage
+    assert(mail_mbox::mbox_diagnostic(0) == "ok");
+    assert(mail_mbox::mbox_diagnostic(1) == "invalid_max_messages");
+    assert(mail_mbox::mbox_diagnostic(2) == "missing_initial_from_envelope");
+    assert(mail_mbox::mbox_diagnostic(3) == "mbox_message_limit_exceeded");
+    assert(mail_mbox::mbox_diagnostic(99) == "unknown_mbox_error");
+    assert(mail_mbox::mbox_diagnostic(-1) == "unknown_mbox_error");
     print("E2E OK");
 }
