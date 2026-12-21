@@ -9,7 +9,7 @@ struct MboxSummary {
     escaped_from_lines: i64  = 0,
 }
 
-fn mbox_diagnostic(rc: i64) -> const u8[:] {
+inline fn mbox_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_max_messages"; }
     if rc == 2 { return "missing_initial_from_envelope"; }
@@ -17,7 +17,7 @@ fn mbox_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_mbox_error";
 }
 
-fn scan_mailbox(raw: const u8[:], max_msgs: i64) -> MboxSummary {
+inline fn scan_mailbox(raw: const u8[:], max_msgs: i64) -> MboxSummary {
     if max_msgs < 1 {
         return MboxSummary { ok: false, rc: 1, .. };
     }
@@ -31,7 +31,7 @@ fn scan_mailbox(raw: const u8[:], max_msgs: i64) -> MboxSummary {
         if i == raw.len || raw[i] == 10 {
             var end = i;
             if end > start && raw[end - 1] == 13 { end -= 1; }
-            let line = raw[start..end];
+            let line = mail_mbox_core::_k_sub(raw[..], start, end);
             if mail_mbox_core::is_from_line(line) {
                 if msg_count >= max_msgs {
                     return MboxSummary { ok: false, rc: 3, messages: msg_count, escaped_from_lines: esc_cnt };
